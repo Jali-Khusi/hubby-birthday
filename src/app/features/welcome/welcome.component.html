@@ -1,0 +1,387 @@
+<div class="welcome-page">
+
+
+  <!-- =====================================================
+       BACKGROUND
+  ====================================================== -->
+
+  <div class="background-glow glow-one"></div>
+
+  <div class="background-glow glow-two"></div>
+
+  <div class="background-glow glow-three"></div>
+
+
+  <!-- stars -->
+
+  <div
+    class="stars-container"
+    aria-hidden="true">
+  </div>
+
+
+  <!-- fireflies -->
+
+  <div
+    class="fireflies-container"
+    aria-hidden="true">
+  </div>
+
+
+  <!-- rose petals -->
+
+  <div
+    class="petals-container"
+    aria-hidden="true">
+  </div>
+
+
+  <!-- hearts -->
+
+  <div
+    class="hearts-container"
+    aria-hidden="true">
+  </div>
+
+
+  <!-- butterflies -->
+
+  <div
+    class="butterflies-container"
+    aria-hidden="true">
+  </div>
+
+
+  <!-- flying birds -->
+
+  <div
+    class="birds-container"
+    aria-hidden="true">
+  </div>
+
+
+  <!-- =====================================================
+       MAIN
+  ====================================================== -->
+
+  <main class="welcome-container">
+
+
+    <!-- ===================================================
+         LEFT SIDE
+    ==================================================== -->
+
+    <section class="memory-section">
+
+
+      <div class="little-heading">
+
+        <span class="heading-line"></span>
+
+        <p>
+          A LITTLE SURPRISE FOR YOU
+        </p>
+
+        <span class="heading-line"></span>
+
+      </div>
+
+
+      <!-- VIDEO -->
+
+      <div class="memory-wrapper">
+
+
+        <!-- rotating circles -->
+
+        <div class="memory-ring ring-one"></div>
+
+        <div class="memory-ring ring-two"></div>
+
+        <div class="memory-ring ring-three"></div>
+
+
+        <!-- tiny stars around frame -->
+
+        <span class="orbit-star star-one">✦</span>
+
+        <span class="orbit-star star-two">✦</span>
+
+        <span class="orbit-star star-three">·</span>
+
+
+        <!-- video frame -->
+
+        <div class="photo-frame">
+
+
+          <div class="photo-inner">
+
+
+            <video
+              #birthdayVideo
+
+              class="husband-video"
+
+              autoplay
+
+              muted
+
+              loop
+
+              playsinline
+
+              preload="auto">
+
+              <source
+                src="assets/birthday/birthday.mp4"
+                type="video/mp4">
+
+              Your browser does not support
+              the video element.
+
+            </video>
+
+
+            <!-- soft video overlay -->
+
+            <div class="video-overlay"></div>
+
+
+            <!-- heart over video -->
+
+            <div class="video-heart">
+              ♥
+            </div>
+
+
+          </div>
+
+
+          <!-- leaves -->
+
+          <div class="leaf leaf-one"></div>
+
+          <div class="leaf leaf-two"></div>
+
+          <div class="leaf leaf-three"></div>
+
+          <div class="leaf leaf-four"></div>
+
+
+        </div>
+
+
+        <!-- floating heart -->
+
+        <div class="photo-heart">
+          ♥
+        </div>
+
+
+      </div>
+
+
+      <!-- caption -->
+
+      <div class="memory-caption">
+
+        <span></span>
+
+        <p>
+          My favorite person
+        </p>
+
+        <span></span>
+
+      </div>
+
+
+    </section>
+
+
+    <!-- ===================================================
+         RIGHT SIDE
+    ==================================================== -->
+
+    <section class="surprise-card">
+
+
+      <!-- top decoration -->
+
+      <!-- <div class="card-decoration">
+
+        <span></span>
+
+        <b>♥</b>
+
+        <span></span>
+
+      </div> -->
+
+
+      <p class="card-small-title">
+        THIS ONE IS JUST FOR YOU
+      </p>
+
+
+      <h1>
+
+        Happy
+
+
+
+        <em>
+         Birthday, My Love
+        </em>
+
+       ❤️
+
+      </h1>
+
+
+      <div class="tiny-divider">
+
+        <span></span>
+
+        <i>✦</i>
+
+        <span></span>
+
+      </div>
+
+
+      <p class="description">
+
+       Today, I just want you to know how grateful I am to have you in my life.
+You make ordinary moments feel special, and my world a little more beautiful just by being in it.
+
+      </p>
+
+
+
+      <!-- =================================================
+           UNLOCK
+      ================================================== -->
+
+      <button
+        type="button"
+
+        class="unlock-button"
+
+        [class.loading]="isUnlocking"
+
+        (click)="openBirthday()">
+
+
+        <span *ngIf="!isUnlocking">
+
+          Begin Your Birthday Journey
+
+          <strong>
+            →
+          </strong>
+
+        </span>
+
+
+        <span *ngIf="isUnlocking">
+
+          Opening your surprise...
+
+          <strong>
+            ♥
+          </strong>
+
+        </span>
+
+
+      </button>
+
+
+      <!-- bottom -->
+
+      <div class="made-with-love">
+
+        <span>✦</span>
+
+        MADE WITH LOVE
+
+        <span>✦</span>
+
+      </div>
+
+
+    </section>
+
+
+  </main>
+
+
+  <!-- =====================================================
+       CUTE CAT
+  ====================================================== -->
+
+  <div
+    class="cute-cat"
+
+    [class.cat-happy]="catHappy"
+
+    (click)="catClicked()">
+
+
+    <div class="cat-ear ear-left"></div>
+
+    <div class="cat-ear ear-right"></div>
+
+
+    <div class="cat-face">
+
+      <span class="cat-eye eye-left"></span>
+
+      <span class="cat-eye eye-right"></span>
+
+      <span class="cat-nose">
+        ♥
+      </span>
+
+      <span class="cat-mouth">
+
+        {{ catHappy ? '⌣' : '•' }}
+
+      </span>
+
+    </div>
+
+
+    <div class="cat-body"></div>
+
+    <div class="cat-tail"></div>
+
+
+    <div class="cat-message">
+
+      Hi love! ♡
+
+    </div>
+
+
+  </div>
+
+
+  <!-- =====================================================
+       BOTTOM
+  ====================================================== -->
+
+  <div class="bottom-message">
+
+    <span>♡</span>
+
+    A tiny world made just for you
+
+    <span>♡</span>
+
+  </div>
+
+
+</div>

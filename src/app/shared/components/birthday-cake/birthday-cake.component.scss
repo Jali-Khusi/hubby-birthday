@@ -1,0 +1,2332 @@
+/* =========================================================
+   BIRTHDAY CAKE / ROMANTIC WORLD
+   Desktop: ONE SCREEN / NO SCROLL
+========================================================= */
+
+:host {
+  display: block;
+
+  width: 100%;
+  height: 100vh;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   MAIN WORLD
+========================================================= */
+
+.love-world {
+  position: relative;
+
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      180deg,
+      #351329 0%,
+      #5c1c38 18%,
+      #852844 36%,
+      #b63f4b 54%,
+      #df654f 73%,
+      #f19a63 88%,
+      #f6bb79 100%
+    );
+}
+
+
+/* =========================================================
+   SKY
+========================================================= */
+
+.sky {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 1;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   SUN GLOW
+========================================================= */
+
+.sun-glow {
+  position: absolute;
+
+  width: 420px;
+  height: 420px;
+
+  left: 50%;
+  top: 55px;
+
+  transform: translateX(-50%);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 230, 169, 0.55) 0%,
+      rgba(255, 183, 117, 0.28) 35%,
+      rgba(255, 137, 100, 0.12) 55%,
+      transparent 72%
+    );
+
+  filter: blur(5px);
+
+  animation:
+    sunGlowPulse 7s ease-in-out infinite;
+}
+
+
+.sun {
+  position: absolute;
+
+  width: 125px;
+  height: 125px;
+
+  left: 50%;
+  top: 165px;
+
+  transform: translateX(-50%);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle at 45% 40%,
+      #fff1c4 0%,
+      #ffd38b 45%,
+      #ffad70 75%,
+      #f88b6c 100%
+    );
+
+  box-shadow:
+    0 0 35px rgba(255, 210, 140, 0.55),
+    0 0 100px rgba(255, 168, 108, 0.35);
+
+  animation:
+    sunFloat 8s ease-in-out infinite;
+}
+
+
+@keyframes sunGlowPulse {
+
+  0%,
+  100% {
+    transform:
+      translateX(-50%)
+      scale(1);
+
+    opacity: 0.75;
+  }
+
+  50% {
+    transform:
+      translateX(-50%)
+      scale(1.12);
+
+    opacity: 1;
+  }
+}
+
+
+@keyframes sunFloat {
+
+  0%,
+  100% {
+    transform:
+      translateX(-50%)
+      translateY(0);
+  }
+
+  50% {
+    transform:
+      translateX(-50%)
+      translateY(-12px);
+  }
+}
+
+
+/* =========================================================
+   CLOUDS
+========================================================= */
+
+.cloud {
+  position: absolute;
+
+  width: 260px;
+  height: 60px;
+
+  border-radius: 100px;
+
+  background:
+    rgba(255, 224, 220, 0.12);
+
+  filter: blur(1px);
+
+  box-shadow:
+    55px 5px 0 rgba(255, 224, 220, 0.10),
+    105px -15px 0 rgba(255, 224, 220, 0.12),
+    160px 3px 0 rgba(255, 224, 220, 0.08);
+
+  animation:
+    cloudMove 35s linear infinite;
+
+  pointer-events: none;
+}
+
+
+.cloud-1 {
+  top: 85px;
+
+  left: -400px;
+
+  animation-duration: 35s;
+}
+
+
+.cloud-2 {
+  top: 260px;
+
+  left: -500px;
+
+  transform: scale(0.7);
+
+  animation-duration: 43s;
+
+  animation-delay: -15s;
+}
+
+
+.cloud-3 {
+  top: 410px;
+
+  left: -350px;
+
+  transform: scale(0.55);
+
+  animation-duration: 38s;
+
+  animation-delay: -8s;
+}
+
+
+.cloud-4 {
+  top: 145px;
+
+  left: -550px;
+
+  transform: scale(0.6);
+
+  animation-duration: 48s;
+
+  animation-delay: -25s;
+}
+
+
+@keyframes cloudMove {
+
+  0% {
+    left: -550px;
+  }
+
+  100% {
+    left: 120%;
+  }
+}
+
+
+/* =========================================================
+   SPARKLES
+========================================================= */
+
+.sparkle {
+  position: absolute;
+
+  z-index: 3;
+
+  color: rgba(255, 239, 204, 0.8);
+
+  font-size: 17px;
+
+  opacity: 0.35;
+
+  animation:
+    sparkleAnimation
+    3.5s ease-in-out infinite;
+}
+
+
+.sparkle-1 {
+  left: 8%;
+  top: 17%;
+}
+
+
+.sparkle-2 {
+  left: 23%;
+  top: 29%;
+
+  animation-delay: 0.8s;
+}
+
+
+.sparkle-3 {
+  right: 13%;
+  top: 15%;
+
+  animation-delay: 1.2s;
+}
+
+
+.sparkle-4 {
+  right: 27%;
+  top: 32%;
+
+  animation-delay: 1.8s;
+}
+
+
+.sparkle-5 {
+  left: 10%;
+  top: 51%;
+
+  animation-delay: 2.2s;
+}
+
+
+.sparkle-6 {
+  right: 8%;
+  top: 52%;
+
+  animation-delay: 0.5s;
+}
+
+
+.sparkle-7 {
+  left: 50%;
+  top: 12%;
+
+  animation-delay: 1.5s;
+}
+
+
+@keyframes sparkleAnimation {
+
+  0%,
+  100% {
+    opacity: 0.15;
+
+    transform:
+      scale(0.7)
+      rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+
+    transform:
+      scale(1.5)
+      rotate(90deg);
+  }
+}
+
+
+/* =========================================================
+   FLYING BIRDS
+========================================================= */
+
+.bird {
+  position: absolute;
+
+  z-index: 7;
+
+  width: 55px;
+  height: 25px;
+
+  left: -100px;
+
+  pointer-events: none;
+
+  animation:
+    birdFly 18s linear infinite;
+}
+
+
+.bird-1 {
+  top: 15%;
+
+  animation-duration: 18s;
+}
+
+
+.bird-2 {
+  top: 25%;
+
+  animation-duration: 22s;
+
+  animation-delay: -8s;
+
+  transform: scale(0.65);
+}
+
+
+.bird-3 {
+  top: 10%;
+
+  animation-duration: 25s;
+
+  animation-delay: -15s;
+
+  transform: scale(0.8);
+}
+
+
+.bird span {
+  position: absolute;
+
+  width: 29px;
+  height: 14px;
+
+  top: 5px;
+
+  border-top:
+    3px solid
+    rgba(255, 244, 230, 0.9);
+
+  border-radius: 50%;
+}
+
+
+.bird span:first-child {
+  left: 0;
+
+  transform:
+    rotate(18deg);
+}
+
+
+.bird span:last-child {
+  right: 0;
+
+  transform:
+    rotate(-18deg);
+}
+
+
+@keyframes birdFly {
+
+  0% {
+    left: -100px;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+
+  20% {
+    transform:
+      translateY(-25px)
+      scale(1);
+  }
+
+  45% {
+    transform:
+      translateY(10px)
+      scale(1);
+  }
+
+  70% {
+    transform:
+      translateY(-30px)
+      scale(1);
+  }
+
+  100% {
+    left: 110%;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+
+/* =========================================================
+   FALLING ROSE PETALS
+========================================================= */
+
+.petals {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 20;
+
+  pointer-events: none;
+
+  overflow: hidden;
+}
+
+
+.petal {
+  position: absolute;
+
+  top: -50px;
+
+  font-size: 17px;
+
+  opacity: 0;
+
+  filter:
+    drop-shadow(
+      0 3px 5px
+      rgba(80, 10, 25, 0.15)
+    );
+
+  animation:
+    petalFall
+    linear infinite;
+}
+
+
+.petal-1 {
+  left: 3%;
+  animation-duration: 8s;
+  animation-delay: -2s;
+}
+
+
+.petal-2 {
+  left: 11%;
+  animation-duration: 11s;
+  animation-delay: -5s;
+}
+
+
+.petal-3 {
+  left: 19%;
+  animation-duration: 9s;
+  animation-delay: -7s;
+}
+
+
+.petal-4 {
+  left: 27%;
+  animation-duration: 13s;
+  animation-delay: -3s;
+}
+
+
+.petal-5 {
+  left: 35%;
+  animation-duration: 10s;
+  animation-delay: -8s;
+}
+
+
+.petal-6 {
+  left: 44%;
+  animation-duration: 12s;
+  animation-delay: -1s;
+}
+
+
+.petal-7 {
+  left: 53%;
+  animation-duration: 9s;
+  animation-delay: -5s;
+}
+
+
+.petal-8 {
+  left: 62%;
+  animation-duration: 14s;
+  animation-delay: -9s;
+}
+
+
+.petal-9 {
+  left: 71%;
+  animation-duration: 10s;
+  animation-delay: -4s;
+}
+
+
+.petal-10 {
+  left: 80%;
+  animation-duration: 12s;
+  animation-delay: -7s;
+}
+
+
+.petal-11 {
+  left: 89%;
+  animation-duration: 9s;
+  animation-delay: -2s;
+}
+
+
+.petal-12 {
+  left: 96%;
+  animation-duration: 15s;
+  animation-delay: -10s;
+}
+
+
+@keyframes petalFall {
+
+  0% {
+    transform:
+      translate3d(0, -50px, 0)
+      rotate(0deg)
+      scale(0.8);
+
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.95;
+  }
+
+  30% {
+    transform:
+      translate3d(70px, 30vh, 0)
+      rotate(100deg)
+      scale(1);
+  }
+
+  50% {
+    transform:
+      translate3d(-40px, 55vh, 0)
+      rotate(190deg)
+      scale(0.9);
+  }
+
+  75% {
+    transform:
+      translate3d(90px, 80vh, 0)
+      rotate(280deg)
+      scale(1.1);
+  }
+
+  100% {
+    transform:
+      translate3d(-70px, 110vh, 0)
+      rotate(360deg)
+      scale(0.7);
+
+    opacity: 0;
+  }
+}
+
+
+/* =========================================================
+   FLOATING HEARTS
+========================================================= */
+
+.hearts {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 6;
+
+  pointer-events: none;
+}
+
+
+.heart {
+  position: absolute;
+
+  bottom: -40px;
+
+  color:
+    rgba(255, 218, 222, 0.65);
+
+  font-size: 18px;
+
+  animation:
+    heartFloat
+    linear infinite;
+}
+
+
+.heart-1 {
+  left: 7%;
+  animation-duration: 10s;
+}
+
+
+.heart-2 {
+  left: 18%;
+  animation-duration: 13s;
+  animation-delay: -5s;
+}
+
+
+.heart-3 {
+  left: 31%;
+  animation-duration: 11s;
+  animation-delay: -2s;
+}
+
+
+.heart-4 {
+  left: 47%;
+  animation-duration: 14s;
+  animation-delay: -8s;
+}
+
+
+.heart-5 {
+  left: 64%;
+  animation-duration: 10s;
+  animation-delay: -4s;
+}
+
+
+.heart-6 {
+  left: 79%;
+  animation-duration: 12s;
+  animation-delay: -7s;
+}
+
+
+.heart-7 {
+  left: 92%;
+  animation-duration: 15s;
+  animation-delay: -10s;
+}
+
+
+@keyframes heartFloat {
+
+  0% {
+    transform:
+      translateY(0)
+      translateX(0)
+      scale(0.5)
+      rotate(-10deg);
+
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 0.8;
+  }
+
+  35% {
+    transform:
+      translateY(-30vh)
+      translateX(35px)
+      scale(1)
+      rotate(8deg);
+  }
+
+  65% {
+    transform:
+      translateY(-65vh)
+      translateX(-35px)
+      scale(0.9)
+      rotate(-8deg);
+  }
+
+  100% {
+    transform:
+      translateY(-115vh)
+      translateX(25px)
+      scale(0.6)
+      rotate(10deg);
+
+    opacity: 0;
+  }
+}
+
+
+/* =========================================================
+   MAIN TITLE
+========================================================= */
+
+.love-content {
+  position: relative;
+
+  z-index: 8;
+
+  width: 100%;
+
+  text-align: center;
+
+  padding-top: 52px;
+
+  box-sizing: border-box;
+}
+
+
+.tiny-title {
+  margin-bottom: 12px;
+
+  font-family:
+    Arial,
+    sans-serif;
+
+  font-size: 9px;
+
+  letter-spacing: 4px;
+
+  color:
+    rgba(255, 238, 221, 0.75);
+}
+
+
+.love-content h1 {
+  margin: 0;
+
+  font-family:
+    Georgia,
+    'Times New Roman',
+    serif;
+
+  font-size:
+    clamp(48px, 5vw, 72px);
+
+  line-height: 0.9;
+
+  font-weight: 400;
+
+  color: #fff2e0;
+
+  text-shadow:
+    0 5px 30px
+    rgba(75, 12, 30, 0.25);
+}
+
+
+.love-content h1 span {
+  color: #ffe0a5;
+
+  font-style: italic;
+}
+
+
+.title-decoration {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 12px;
+
+  width: 150px;
+
+  margin:
+    16px auto 10px;
+}
+
+
+.title-decoration i {
+  flex: 1;
+
+  height: 1px;
+
+  background:
+    rgba(255, 231, 210, 0.45);
+}
+
+
+.title-decoration b {
+  color: #ffd795;
+
+  font-size: 13px;
+
+  animation:
+    titleHeart 2s ease-in-out infinite;
+}
+
+
+@keyframes titleHeart {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+
+.intro {
+  margin: 0;
+
+  font-family: Georgia, serif;
+
+  font-size: 13px;
+
+  line-height: 1.5;
+
+  color:
+    rgba(255, 241, 226, 0.75);
+}
+
+
+/* =========================================================
+   MEMORY AREA
+========================================================= */
+
+.memory-area {
+  position: relative;
+
+  z-index: 10;
+
+  width: min(1100px, 82%);
+
+  margin:
+    48px auto 0;
+}
+
+
+/* =========================================================
+   MEMORY HEADING
+========================================================= */
+
+.memory-heading {
+  text-align: center;
+
+  margin-bottom: 22px;
+}
+
+
+.memory-heading > span {
+  display: block;
+
+  font-family:
+    Arial,
+    sans-serif;
+
+  font-size: 8px;
+
+  letter-spacing: 3px;
+
+  color:
+    rgba(255, 236, 218, 0.7);
+}
+
+
+.memory-heading h2 {
+  margin:
+    6px 0;
+
+  font-family:
+    Georgia,
+    'Times New Roman',
+    serif;
+
+  font-size: 27px;
+
+  line-height: 1.1;
+
+  font-weight: 400;
+
+  color: #fff0df;
+}
+
+
+.memory-heading h2 em {
+  color: #ffe0a4;
+
+  font-style: italic;
+}
+
+
+.memory-heading p {
+  margin: 0;
+
+  font-family:
+    Arial,
+    sans-serif;
+
+  font-size: 10px;
+
+  color:
+    rgba(255, 240, 226, 0.65);
+}
+
+
+/* =========================================================
+   MEMORY GRID
+========================================================= */
+
+.memory-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(5, minmax(0, 1fr));
+
+  gap: 14px;
+
+  width: 100%;
+
+  height: 255px;
+}
+
+
+.memory-card {
+  width: 100%;
+
+  height: 255px;
+
+  min-width: 0;
+
+  perspective: 1000px;
+}
+
+
+/* =========================================================
+   MEMORY IMAGE
+========================================================= */
+
+.memory-image {
+  position: relative;
+
+  width: 100%;
+
+  height: 255px;
+
+  overflow: hidden;
+
+  border-radius: 16px;
+
+  cursor: pointer;
+
+  box-sizing: border-box;
+
+  background:
+    linear-gradient(
+      145deg,
+      #9e3545,
+      #e2744e
+    );
+
+  border:
+    1px solid
+    rgba(255, 235, 215, 0.35);
+
+  box-shadow:
+    0 15px 30px
+    rgba(55, 8, 20, 0.25);
+
+  transform:
+    translateY(0)
+    scale(1);
+
+  transition:
+    transform
+      0.7s
+      cubic-bezier(.22, 1, .36, 1),
+
+    box-shadow
+      0.7s ease,
+
+    border-color
+      0.5s ease;
+}
+
+
+/* =========================================================
+   ACTUAL IMAGE
+========================================================= */
+
+.memory-image img {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  z-index: 1;
+
+  transform: scale(1);
+
+  transition:
+    transform
+      1s
+      cubic-bezier(.22, 1, .36, 1);
+}
+
+
+/* =========================================================
+   IMAGE PLACEHOLDER
+========================================================= */
+
+.placeholder {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 25px;
+
+  box-sizing: border-box;
+
+  text-align: center;
+
+  background:
+    linear-gradient(
+      145deg,
+      #a23848,
+      #db704e
+    );
+}
+
+
+.placeholder::before {
+  content: '♥';
+
+  position: absolute;
+
+  top: 50%;
+
+  left: 50%;
+
+  transform:
+    translate(-50%, -50%);
+
+  font-size: 80px;
+
+  color:
+    rgba(255, 226, 190, 0.06);
+}
+
+
+.placeholder span {
+  position: relative;
+
+  z-index: 1;
+
+  font-family:
+    Georgia,
+    serif;
+
+  font-size: 17px;
+
+  line-height: 1.5;
+
+  font-style: italic;
+
+  color:
+    rgba(255, 242, 224, 0.9);
+
+  animation:
+    placeholderFloat
+    3s ease-in-out infinite;
+}
+
+
+@keyframes placeholderFloat {
+
+  0%,
+  100% {
+    transform:
+      translateY(0);
+  }
+
+  50% {
+    transform:
+      translateY(-5px);
+  }
+}
+
+
+/* =========================================================
+   MEMORY OVERLAY
+========================================================= */
+
+.memory-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 2;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(30, 5, 15, 0)
+        15%,
+
+      rgba(30, 5, 15, 0.15)
+        35%,
+
+      rgba(30, 5, 15, 0.94)
+        100%
+    );
+
+  opacity: 0;
+
+  transition:
+    opacity 0.6s ease;
+}
+
+
+/* =========================================================
+   MEMORY SHINE
+========================================================= */
+
+.memory-shine {
+  position: absolute;
+
+  z-index: 5;
+
+  top: -40%;
+
+  left: -130%;
+
+  width: 55%;
+
+  height: 180%;
+
+  pointer-events: none;
+
+  transform:
+    rotate(20deg);
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.05) 35%,
+      rgba(255, 255, 255, 0.35) 50%,
+      rgba(255, 255, 255, 0.05) 65%,
+      transparent 100%
+    );
+
+  transition:
+    left
+      1s
+      cubic-bezier(.22, 1, .36, 1);
+}
+
+
+/* =========================================================
+   MEMORY TEXT
+========================================================= */
+
+.memory-text {
+  position: absolute;
+
+  z-index: 4;
+
+  left: 0;
+
+  right: 0;
+
+  bottom: 0;
+
+  padding: 17px;
+
+  box-sizing: border-box;
+
+  transform:
+    translateY(28px);
+
+  opacity: 0;
+
+  transition:
+    transform
+      0.65s
+      cubic-bezier(.22, 1, .36, 1),
+
+    opacity
+      0.5s ease;
+}
+
+
+.memory-text small {
+  display: block;
+
+  margin-bottom: 5px;
+
+  font-family:
+    Arial,
+    sans-serif;
+
+  font-size: 8px;
+
+  letter-spacing: 2px;
+
+  color: #ffd895;
+}
+
+
+.memory-text h3 {
+  margin:
+    0 0 6px;
+
+  font-family:
+    Georgia,
+    serif;
+
+  font-size: 18px;
+
+  line-height: 1.1;
+
+  font-weight: 400;
+
+  color: #fff5e8;
+}
+
+
+.memory-text p {
+  margin: 0;
+
+  font-family:
+    Arial,
+    sans-serif;
+
+  font-size: 9px;
+
+  line-height: 1.45;
+
+  color:
+    rgba(255, 242, 230, 0.82);
+}
+
+
+/* =========================================================
+   MEMORY HOVER
+========================================================= */
+
+.memory-card:hover .memory-image {
+  transform:
+    translateY(-13px)
+    scale(1.035);
+
+  box-shadow:
+    0 30px 55px
+    rgba(55, 7, 20, 0.45);
+
+  border-color:
+    rgba(255, 225, 175, 0.85);
+}
+
+
+.memory-card:hover .memory-image img {
+  transform:
+    scale(1.1);
+}
+
+
+.memory-card:hover .memory-overlay {
+  opacity: 1;
+}
+
+
+.memory-card:hover .memory-text {
+  transform:
+    translateY(0);
+
+  opacity: 1;
+}
+
+
+.memory-card:hover .memory-shine {
+  left: 145%;
+}
+
+
+/* =========================================================
+   CUTE PUPPY
+========================================================= */
+
+.cute-puppy {
+  position: absolute;
+
+  z-index: 12;
+
+  left: 3%;
+
+  top: 63%;
+
+  width: 110px;
+
+  height: 100px;
+
+  transform: scale(.65);
+
+  transform-origin:
+    center bottom;
+
+  animation:
+    puppyBounce
+    3s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+
+.puppy-face {
+  position: absolute;
+
+  width: 75px;
+
+  height: 65px;
+
+  left: 18px;
+
+  top: 5px;
+
+  border-radius:
+    45%
+    45%
+    48%
+    48%;
+
+  background:
+    #d99a67;
+
+  z-index: 3;
+
+  box-shadow:
+    inset
+    -7px -5px 0
+    rgba(120, 65, 45, .08);
+}
+
+
+.puppy-ear {
+  position: absolute;
+
+  width: 38px;
+
+  height: 55px;
+
+  top: 10px;
+
+  background:
+    #a8664b;
+
+  border-radius:
+    50%;
+
+  z-index: 2;
+}
+
+
+.puppy-ear.left {
+  left: 3px;
+
+  transform:
+    rotate(20deg);
+}
+
+
+.puppy-ear.right {
+  right: 3px;
+
+  transform:
+    rotate(-20deg);
+}
+
+
+.puppy-eye {
+  position: absolute;
+
+  width: 9px;
+
+  height: 11px;
+
+  top: 24px;
+
+  background:
+    #2a1720;
+
+  border-radius:
+    50%;
+}
+
+
+.puppy-eye.left {
+  left: 20px;
+}
+
+
+.puppy-eye.right {
+  right: 20px;
+}
+
+
+.puppy-nose {
+  position: absolute;
+
+  width: 15px;
+
+  height: 11px;
+
+  left: 30px;
+
+  top: 36px;
+
+  border-radius:
+    50%;
+
+  background:
+    #3a2025;
+}
+
+
+.puppy-mouth {
+  position: absolute;
+
+  width: 15px;
+
+  height: 10px;
+
+  left: 30px;
+
+  top: 43px;
+
+  border-bottom:
+    2px solid
+    #4a2527;
+
+  border-radius:
+    50%;
+}
+
+
+.puppy-cheek {
+  position: absolute;
+
+  width: 9px;
+
+  height: 6px;
+
+  top: 42px;
+
+  border-radius:
+    50%;
+
+  background:
+    rgba(255, 140, 140, .45);
+}
+
+
+.puppy-cheek.left {
+  left: 12px;
+}
+
+
+.puppy-cheek.right {
+  right: 12px;
+}
+
+
+.puppy-body {
+  position: absolute;
+
+  width: 85px;
+
+  height: 55px;
+
+  left: 13px;
+
+  top: 52px;
+
+  border-radius:
+    50%
+    50%
+    40%
+    40%;
+
+  background:
+    #d99a67;
+}
+
+
+@keyframes puppyBounce {
+
+  0%,
+  100% {
+    transform:
+      scale(.65)
+      translateY(0)
+      rotate(-2deg);
+  }
+
+  50% {
+    transform:
+      scale(.65)
+      translateY(-12px)
+      rotate(2deg);
+  }
+}
+
+
+/* =========================================================
+   CUTE CAT
+========================================================= */
+
+.cute-cat {
+  position: absolute;
+
+  z-index: 12;
+
+  right: 3%;
+
+  top: 64%;
+
+  width: 110px;
+
+  height: 110px;
+
+  transform: scale(.65);
+
+  transform-origin:
+    center bottom;
+
+  animation:
+    catFloat
+    4s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+
+.cat-face {
+  position: absolute;
+
+  width: 70px;
+
+  height: 65px;
+
+  left: 20px;
+
+  top: 5px;
+
+  border-radius:
+    50%;
+
+  background:
+    #d79c77;
+
+  z-index: 3;
+}
+
+
+.cat-ear {
+  position: absolute;
+
+  width: 32px;
+
+  height: 35px;
+
+  top: 0;
+
+  background:
+    #d79c77;
+
+  z-index: 2;
+
+  clip-path:
+    polygon(
+      0 100%,
+      20% 0,
+      100% 100%
+    );
+}
+
+
+.cat-ear.left {
+  left: 16px;
+}
+
+
+.cat-ear.right {
+  right: 16px;
+}
+
+
+.cat-eye {
+  position: absolute;
+
+  width: 8px;
+
+  height: 12px;
+
+  top: 25px;
+
+  background:
+    #372025;
+
+  border-radius:
+    50%;
+}
+
+
+.cat-eye.left {
+  left: 18px;
+}
+
+
+.cat-eye.right {
+  right: 18px;
+}
+
+
+.cat-nose {
+  position: absolute;
+
+  width: 9px;
+
+  height: 7px;
+
+  left: 31px;
+
+  top: 38px;
+
+  background:
+    #8e4050;
+
+  border-radius:
+    50%;
+}
+
+
+.cat-body {
+  position: absolute;
+
+  width: 70px;
+
+  height: 58px;
+
+  left: 20px;
+
+  top: 52px;
+
+  border-radius:
+    50%
+    50%
+    35%
+    35%;
+
+  background:
+    #d79c77;
+}
+
+
+.cat-tail {
+  position: absolute;
+
+  width: 50px;
+
+  height: 55px;
+
+  right: -8px;
+
+  top: 55px;
+
+  border:
+    7px solid
+    #d79c77;
+
+  border-left-color:
+    transparent;
+
+  border-bottom-color:
+    transparent;
+
+  border-radius:
+    50%;
+
+  transform:
+    rotate(15deg);
+}
+
+
+@keyframes catFloat {
+
+  0%,
+  100% {
+    transform:
+      scale(.65)
+      translateY(0)
+      rotate(1deg);
+  }
+
+  50% {
+    transform:
+      scale(.65)
+      translateY(-14px)
+      rotate(-2deg);
+  }
+}
+
+
+/* =========================================================
+   BOTTOM LOVE
+========================================================= */
+
+.bottom-love {
+  position: absolute;
+
+  z-index: 10;
+
+  left: 50%;
+
+  bottom: 22px;
+
+  transform:
+    translateX(-50%);
+
+  width: 100%;
+
+  text-align: center;
+}
+
+
+.glowing-heart {
+  position: relative;
+
+  width: 55px;
+
+  height: 55px;
+
+  margin:
+    0 auto 3px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+
+.glowing-heart::before {
+  content: '';
+
+  position: absolute;
+
+  inset: 0;
+
+  border-radius:
+    50%;
+
+  border:
+    1px solid
+    rgba(255, 220, 190, .4);
+
+  animation:
+    heartRing
+    3s ease-in-out infinite;
+}
+
+
+.glowing-heart span {
+  font-size: 38px;
+
+  color:
+    #ffced0;
+
+  text-shadow:
+    0 0 20px
+    rgba(255, 120, 150, .9),
+
+    0 0 50px
+    rgba(255, 120, 150, .45);
+
+  animation:
+    heartBeat
+    1.8s ease-in-out infinite;
+}
+
+
+@keyframes heartBeat {
+
+  0%,
+  100% {
+    transform:
+      scale(1);
+  }
+
+  50% {
+    transform:
+      scale(1.16);
+  }
+}
+
+
+@keyframes heartRing {
+
+  0%,
+  100% {
+    transform:
+      scale(.8);
+
+    opacity: .25;
+  }
+
+  50% {
+    transform:
+      scale(1.15);
+
+    opacity: .75;
+  }
+}
+
+
+.bottom-love h2 {
+  margin: 0;
+
+  font-family:
+    Georgia,
+    serif;
+
+  font-size: 28px;
+
+  line-height: 1;
+
+  font-weight: 400;
+
+  font-style: italic;
+
+  color:
+    #ffe2b2;
+}
+
+
+.bottom-love p {
+  margin:
+    5px 0 0;
+
+  font-family:
+    Georgia,
+    serif;
+
+  font-size: 10px;
+
+  color:
+    rgba(255, 240, 225, .72);
+}
+
+
+.little-hearts {
+  margin-top: 5px;
+
+  font-size: 8px;
+
+  letter-spacing: 5px;
+
+  color:
+    #ffc4c8;
+}
+
+
+/* =========================================================
+   ROSE GROUND
+========================================================= */
+
+.rose-ground {
+  position: absolute;
+
+  z-index: 15;
+
+  left: 0;
+
+  bottom: -5px;
+
+  width: 100%;
+
+  height: 55px;
+
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-around;
+
+  pointer-events: none;
+}
+
+
+.rose-ground span {
+  font-size: 32px;
+
+  transform-origin:
+    bottom center;
+
+  animation:
+    roseSway
+    3s ease-in-out infinite;
+}
+
+
+.rose-ground span:nth-child(2) {
+  animation-delay:
+    -.4s;
+}
+
+
+.rose-ground span:nth-child(3) {
+  animation-delay:
+    -.8s;
+}
+
+
+.rose-ground span:nth-child(4) {
+  animation-delay:
+    -1.2s;
+}
+
+
+.rose-ground span:nth-child(5) {
+  animation-delay:
+    -.6s;
+}
+
+
+.rose-ground span:nth-child(6) {
+  animation-delay:
+    -1.5s;
+}
+
+
+.rose-ground span:nth-child(7) {
+  animation-delay:
+    -.3s;
+}
+
+
+.rose-ground span:nth-child(8) {
+  animation-delay:
+    -1s;
+}
+
+
+@keyframes roseSway {
+
+  0%,
+  100% {
+    transform:
+      rotate(-4deg)
+      translateY(0);
+  }
+
+  50% {
+    transform:
+      rotate(4deg)
+      translateY(-5px);
+  }
+}
+
+
+/* =========================================================
+   DESKTOP HEIGHT CONTROL
+========================================================= */
+
+@media (min-width: 901px) {
+
+  .love-world {
+    height: 100vh;
+
+    max-height: 100vh;
+  }
+
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+  .memory-area {
+    width: 86%;
+  }
+
+  .memory-grid {
+    gap: 10px;
+  }
+
+  .memory-text {
+    padding: 14px;
+  }
+
+  .memory-text h3 {
+    font-size: 16px;
+  }
+
+  .memory-text p {
+    font-size: 8px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+  :host {
+    height: auto;
+
+    min-height: 100vh;
+
+    overflow: visible;
+  }
+
+
+  .love-world {
+
+    height: auto;
+
+    min-height: 100vh;
+
+    overflow: hidden;
+
+    padding-bottom: 100px;
+  }
+
+
+  .love-content {
+
+    padding-top: 70px;
+  }
+
+
+  .love-content h1 {
+
+    font-size: 58px;
+  }
+
+
+  .intro {
+
+    padding:
+      0 20px;
+
+    font-size: 12px;
+  }
+
+
+  .memory-area {
+
+    width: 90%;
+
+    margin-top: 70px;
+  }
+
+
+  .memory-heading {
+
+    margin-bottom: 25px;
+  }
+
+
+  .memory-heading h2 {
+
+    font-size: 30px;
+  }
+
+
+  .memory-grid {
+
+    height: auto;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+  }
+
+
+  .memory-card {
+
+    height: 270px;
+  }
+
+
+  .memory-image {
+
+    height: 270px;
+  }
+
+
+  .memory-text {
+
+    transform:
+      translateY(0);
+
+    opacity: 1;
+
+    padding: 15px;
+  }
+
+
+  .memory-overlay {
+
+    opacity: .8;
+  }
+
+
+  .cute-puppy {
+
+    top: 520px;
+
+    left: -10px;
+
+    transform: scale(.5);
+  }
+
+
+  .cute-cat {
+
+    top: 530px;
+
+    right: -10px;
+
+    transform: scale(.5);
+  }
+
+
+  .bottom-love {
+
+    position: relative;
+
+    left: auto;
+
+    bottom: auto;
+
+    transform: none;
+
+    margin-top: 90px;
+
+    padding-bottom: 40px;
+  }
+
+
+  .rose-ground {
+
+    position: absolute;
+
+    height: 60px;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 430px) {
+
+  .love-content {
+
+    padding-top: 60px;
+  }
+
+
+  .love-content h1 {
+
+    font-size: 50px;
+  }
+
+
+  .memory-area {
+
+    width: 92%;
+  }
+
+
+  .memory-grid {
+
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .memory-card {
+
+    height: 330px;
+  }
+
+
+  .memory-image {
+
+    height: 330px;
+  }
+
+
+  .memory-text h3 {
+
+    font-size: 21px;
+  }
+
+
+  .memory-text p {
+
+    font-size: 10px;
+  }
+
+
+  .cute-puppy,
+  .cute-cat {
+
+    opacity: .75;
+  }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+
+    animation-duration: .01ms !important;
+
+    animation-iteration-count: 1 !important;
+
+    transition-duration: .01ms !important;
+  }
+
+}

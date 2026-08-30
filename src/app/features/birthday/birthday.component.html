@@ -1,0 +1,425 @@
+<div
+  class="birthday-page"
+  [class.celebrating]="showCelebration"
+  [class.show-birthday-cake]="showBirthdayCake"
+>
+
+  <!-- =========================================
+       SKY
+  ========================================== -->
+
+  <div class="sky">
+
+    <!-- stars -->
+
+    <div class="stars">
+
+      <span class="star star-1"></span>
+      <span class="star star-2"></span>
+      <span class="star star-3"></span>
+      <span class="star star-4"></span>
+      <span class="star star-5"></span>
+      <span class="star star-6"></span>
+      <span class="star star-7"></span>
+      <span class="star star-8"></span>
+
+    </div>
+
+
+    <!-- sunrise -->
+
+    <div class="sun">
+      <div class="sun-core"></div>
+    </div>
+
+    <div class="sun-glow"></div>
+
+
+    <!-- clouds -->
+
+    <div class="cloud cloud-one">
+
+      <span></span>
+      <span></span>
+      <span></span>
+
+    </div>
+
+    <div class="cloud cloud-two">
+
+      <span></span>
+      <span></span>
+      <span></span>
+
+    </div>
+
+    <div class="cloud cloud-three">
+
+      <span></span>
+      <span></span>
+      <span></span>
+
+    </div>
+
+
+    <!-- birds -->
+
+    <div class="bird bird-one">
+
+      <span class="wing left-wing"></span>
+      <span class="wing right-wing"></span>
+
+    </div>
+
+    <div class="bird bird-two">
+
+      <span class="wing left-wing"></span>
+      <span class="wing right-wing"></span>
+
+    </div>
+
+    <div class="bird bird-three">
+
+      <span class="wing left-wing"></span>
+      <span class="wing right-wing"></span>
+
+    </div>
+
+    <div class="bird bird-four">
+
+      <span class="wing left-wing"></span>
+      <span class="wing right-wing"></span>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================================
+       SUNRISE GROUND
+  ========================================== -->
+
+  <div class="horizon">
+
+    <div class="mountain mountain-back"></div>
+
+    <div class="mountain mountain-front"></div>
+
+    <div class="grass"></div>
+
+  </div>
+
+
+  <!-- =========================================
+       FLOATING HEARTS
+  ========================================== -->
+
+  <div class="floating-elements">
+
+    @for (heart of hearts; track heart.id) {
+
+      <span
+        class="floating-heart"
+        [style.left.%]="heart.left"
+        [style.top.%]="heart.top"
+        [style.animation-delay.s]="heart.delay"
+        [style.animation-duration.s]="heart.duration"
+        [style.font-size.px]="heart.size"
+      >
+        ♥
+      </span>
+
+    }
+
+    @for (sparkle of sparkles; track sparkle.id) {
+
+      <span
+        class="sparkle"
+        [style.left.%]="sparkle.left"
+        [style.top.%]="sparkle.top"
+        [style.animation-delay.s]="sparkle.delay"
+        [style.animation-duration.s]="sparkle.duration"
+        [style.width.px]="sparkle.size"
+        [style.height.px]="sparkle.size"
+      ></span>
+
+    }
+
+  </div>
+
+
+  <!-- =========================================
+       BIRTHDAY INTRO
+  ========================================== -->
+
+  @if (showMessage && !showBirthdayCake) {
+
+    <main class="birthday-content">
+
+      <section class="birthday-message">
+
+        <div class="tiny-label">
+          ✦ A little surprise for you ✦
+        </div>
+
+        <h1>
+          Happy Birthday
+        </h1>
+
+        <div class="name">
+          Chhua
+          <span>♥</span>
+        </div>
+
+        <p>
+          Today is all about you,
+          your beautiful smile,
+          and all the happiness you deserve.
+        </p>
+
+      </section>
+
+
+      <!-- =================================
+           CAKE
+      ================================== -->
+
+      @if (showCake) {
+
+        <section
+          class="cake-section"
+          [class.candles-off]="candlesBlown"
+        >
+
+          <div class="cake-glow"></div>
+
+
+          <div class="cake">
+
+            <!-- candles -->
+
+            <div class="candles">
+
+              <div class="candle candle-one">
+                <div class="flame"></div>
+              </div>
+
+              <div class="candle candle-two">
+                <div class="flame"></div>
+              </div>
+
+              <div class="candle candle-three">
+                <div class="flame"></div>
+              </div>
+
+              <div class="candle candle-four">
+                <div class="flame"></div>
+              </div>
+
+              <div class="candle candle-five">
+                <div class="flame"></div>
+              </div>
+
+            </div>
+
+
+            <!-- cake -->
+
+            <div class="cake-top">
+
+              <div class="cream cream-one"></div>
+              <div class="cream cream-two"></div>
+              <div class="cream cream-three"></div>
+
+              <div class="berry berry-one">
+                ♥
+              </div>
+
+              <div class="berry berry-two">
+                ♥
+              </div>
+
+              <div class="berry berry-three">
+                ♥
+              </div>
+
+            </div>
+
+
+            <div class="cake-layer layer-one">
+
+              <span class="drip drip-one"></span>
+              <span class="drip drip-two"></span>
+              <span class="drip drip-three"></span>
+              <span class="drip drip-four"></span>
+
+            </div>
+
+
+            <div class="cake-layer layer-two">
+
+              <span class="cake-decoration decoration-one"></span>
+              <span class="cake-decoration decoration-two"></span>
+              <span class="cake-decoration decoration-three"></span>
+              <span class="cake-decoration decoration-four"></span>
+              <span class="cake-decoration decoration-five"></span>
+
+            </div>
+
+
+            <div class="cake-plate"></div>
+
+          </div>
+
+
+          <!-- blow button -->
+
+          @if (!candlesBlown) {
+
+            <button
+              type="button"
+              class="blow-button"
+              (click)="blowCandles()"
+            >
+
+              <span class="wind-icon">
+                ♡
+              </span>
+
+              <span>
+                Make a Wish & Blow
+              </span>
+
+              <span class="button-arrow">
+                →
+              </span>
+
+            </button>
+
+
+            <div class="wish-text">
+              Close your eyes... make a wish ✨
+            </div>
+
+          }
+
+          @if (candlesBlown) {
+
+            <div class="wish-complete">
+
+              ✨ Wish made! ♥
+
+            </div>
+
+          }
+
+        </section>
+
+      }
+
+    </main>
+
+  }
+
+
+  <!-- =========================================
+       BALLOONS
+  ========================================== -->
+
+  @if (showBalloons) {
+
+    <div class="balloon-layer">
+
+      @for (balloon of balloons; track balloon.id) {
+
+        <div
+          class="balloon-wrapper"
+          [style.left.%]="balloon.left"
+          [style.animation-delay.s]="balloon.delay"
+          [style.animation-duration.s]="balloon.duration"
+        >
+
+          <div
+            class="balloon"
+            [class]="balloon.colorClass"
+            [style.width.px]="balloon.size"
+            [style.height.px]="balloon.size * 1.22"
+          >
+
+            <span class="balloon-shine"></span>
+
+          </div>
+
+          <div class="balloon-string"></div>
+
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+
+  <!-- =========================================
+       CELEBRATION
+  ========================================== -->
+
+  @if (showCelebration) {
+
+    <div class="celebration-layer">
+
+      <div class="celebration-burst burst-one"></div>
+
+      <div class="celebration-burst burst-two"></div>
+
+      <div class="celebration-burst burst-three"></div>
+
+
+      <div class="firework firework-one">
+        ✦
+      </div>
+
+      <div class="firework firework-two">
+        ✦
+      </div>
+
+      <div class="firework firework-three">
+        ✦
+      </div>
+
+
+      @for (piece of confetti; track piece.id) {
+
+        <span
+          class="confetti-piece"
+          [class]="piece.colorClass"
+          [style.left.%]="piece.left"
+          [style.animation-delay.s]="piece.delay"
+          [style.animation-duration.s]="piece.duration"
+          [style.width.px]="piece.size"
+          [style.height.px]="piece.size * 1.8"
+        ></span>
+
+      }
+
+    </div>
+
+  }
+
+
+  <!-- =========================================
+       NEXT BIRTHDAY SECTION
+  ========================================== -->
+
+  @if (showBirthdayCake) {
+
+    <section class="birthday-cake-transition">
+
+      <app-birthday-cake></app-birthday-cake>
+
+    </section>
+
+  }
+
+</div>
