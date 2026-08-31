@@ -11,10 +11,6 @@ import {
 } from '@angular/common';
 
 import {
-  FormsModule
-} from '@angular/forms';
-
-import {
   Router
 } from '@angular/router';
 
@@ -29,8 +25,7 @@ import {
   standalone: true,
 
   imports: [
-    CommonModule,
-    FormsModule
+    CommonModule
   ],
 
   templateUrl: './welcome.component.html',
@@ -42,29 +37,14 @@ export class WelcomeComponent
 
 
   // =========================================================
-  // PASSWORD
-  // =========================================================
-
-  birthdayCode = '';
-
-  /**
-   * Your secret code
-   */
-  private readonly secretCode =
-    'Golu123';
-
-
-  // =========================================================
   // STATES
   // =========================================================
 
-  showError = false;
-
   isUnlocking = false;
 
-  showPassword = false;
-
   catHappy = false;
+
+  isClicked = false;
 
 
   // =========================================================
@@ -83,6 +63,10 @@ export class WelcomeComponent
     new WelcomeAnimation();
 
 
+  // =========================================================
+  // CONSTRUCTOR
+  // =========================================================
+
   constructor(
     private router: Router
   ) {}
@@ -94,10 +78,7 @@ export class WelcomeComponent
 
   ngAfterViewInit(): void {
 
-    /*
-     * Start our custom animation system
-     */
-
+    // Start background animations
     setTimeout(() => {
 
       this.animation.start();
@@ -105,11 +86,8 @@ export class WelcomeComponent
     }, 100);
 
 
-    /*
-     * Start video
-     */
-
-    this.playVideo();
+    // Start video
+    this.startVideo();
 
   }
 
@@ -118,7 +96,7 @@ export class WelcomeComponent
   // VIDEO
   // =========================================================
 
-  private playVideo(): void {
+  private startVideo(): void {
 
     const video =
       this.birthdayVideo?.nativeElement;
@@ -127,47 +105,106 @@ export class WelcomeComponent
       return;
     }
 
-    video.muted = true;
 
+    // Video settings
+    video.loop = true;
     video.playsInline = true;
+    video.autoplay = true;
 
-    const playPromise =
-      video.play();
 
-    if (playPromise !== undefined) {
+    /*
+     * First try to play WITH sound.
+     *
+     * Some browsers will block this because
+     * the user has not interacted with the page yet.
+     */
 
-      playPromise.catch(() => {
+    video.muted = false;
+    video.defaultMuted = false;
+    video.volume = 1;
+
+
+    video.play()
+      .then(() => {
+
+        console.log(
+          '🎵 Video started with sound'
+        );
+
+      })
+      .catch(() => {
 
         /*
-         * Some browsers may block autoplay.
-         * The video will still be available
-         * when the user interacts with the page.
+         * Browser blocked autoplay with sound.
+         *
+         * Start muted instead.
          */
 
         console.log(
-          'Video autoplay was blocked.'
+          '🔇 Browser blocked autoplay with sound. Starting muted.'
+        );
+
+
+        video.muted = true;
+        video.defaultMuted = true;
+
+
+        video.play()
+          .catch(() => {
+
+            console.log(
+              'Video autoplay was blocked.'
+            );
+
+          });
+
+      });
+
+  }
+
+
+  // =========================================================
+  // UNMUTE VIDEO AFTER USER INTERACTION
+  // =========================================================
+
+  private unmuteVideo(): void {
+
+    const video =
+      this.birthdayVideo?.nativeElement;
+
+    if (!video) {
+      return;
+    }
+
+
+    video.muted = false;
+    video.defaultMuted = false;
+    video.volume = 1;
+
+
+    video.play()
+      .then(() => {
+
+        console.log(
+          '🔊 Video unmuted and playing'
+        );
+
+      })
+      .catch((error) => {
+
+        console.log(
+          'Could not unmute video:',
+          error
         );
 
       });
 
-    }
   }
 
 
   // =========================================================
-  // PASSWORD VISIBILITY
+  // OPEN BIRTHDAY
   // =========================================================
-
-  togglePassword(): void {
-
-    this.showPassword =
-      !this.showPassword;
-
-  }
-
- isClicked = false;
-
-
 
   openBirthday(): void {
 
@@ -175,58 +212,27 @@ export class WelcomeComponent
       return;
     }
 
+
+    /*
+     * This is a real user click.
+     *
+     * Therefore browser allows us to
+     * unmute the video here.
+     */
+
+    this.unmuteVideo();
+
+
     // Cat smiles
     this.isClicked = true;
 
-    // Navigate after smile animation
-    setTimeout(() => {
-      this.router.navigate(['/birthday']);
-    }, 1000);
-  }
-  // =========================================================
-  // UNLOCK
-  // =========================================================
 
-  unlockSurprise(): void {
-
-    this.showError = false;
-
-    const enteredCode =
-      this.birthdayCode.trim();
-
-
-    if (!enteredCode) {
-
-      this.showError = true;
-
-      this.shakeCard();
-
-      return;
-    }
-
-
-    if (
-      enteredCode.toLowerCase() !==
-      this.secretCode.toLowerCase()
-    ) {
-
-      this.showError = true;
-
-      this.shakeCard();
-
-      return;
-    }
-
-
-    /*
-     * Correct password
-     */
-
+    // Button loading animation
     this.isUnlocking = true;
 
 
     /*
-     * Add magical effect
+     * Magical opening effect
      */
 
     document.body.classList.add(
@@ -234,39 +240,17 @@ export class WelcomeComponent
     );
 
 
+    /*
+     * Navigate after animation
+     */
+
     setTimeout(() => {
 
       this.router.navigate([
         '/birthday'
       ]);
 
-    }, 1200);
-
-  }
-
-
-  // =========================================================
-  // SHAKE CARD
-  // =========================================================
-
-  private shakeCard(): void {
-
-    const card =
-      document.querySelector(
-        '.surprise-card'
-      );
-
-    if (!card) {
-      return;
-    }
-
-    card.classList.remove('shake-card');
-
-    void (
-      card as HTMLElement
-    ).offsetWidth;
-
-    card.classList.add('shake-card');
+    }, 1000);
 
   }
 
@@ -279,10 +263,12 @@ export class WelcomeComponent
 
     this.catHappy = true;
 
+
     const container =
       document.querySelector(
         '.cat-message'
       );
+
 
     if (container) {
 
@@ -293,16 +279,14 @@ export class WelcomeComponent
     }
 
 
-    /*
-     * Create little hearts
-     */
-
+    // Create little hearts
     this.createCatHearts();
 
 
     setTimeout(() => {
 
       this.catHappy = false;
+
 
       if (container) {
 
@@ -328,31 +312,43 @@ export class WelcomeComponent
         '.cute-cat'
       );
 
+
     if (!cat) {
       return;
     }
 
+
     for (let i = 0; i < 5; i++) {
 
       const heart =
-        document.createElement('span');
+        document.createElement(
+          'span'
+        );
+
 
       heart.className =
         'cat-heart';
 
-      heart.innerHTML = '♥';
+
+      heart.innerHTML =
+        '♥';
+
 
       heart.style.setProperty(
         '--x',
         `${-30 + Math.random() * 60}px`
       );
 
+
       heart.style.setProperty(
         '--delay',
         `${i * 0.1}s`
       );
 
-      cat.appendChild(heart);
+
+      cat.appendChild(
+        heart
+      );
 
 
       setTimeout(() => {
